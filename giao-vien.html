@@ -88,7 +88,6 @@
 
     p { margin: 6px 0; line-height: 1.5; }
 
-    /* Khung bao trang giáo viên (rộng hơn bản học sinh để xem bảng điểm thoải mái) */
     .khung-gv {
       position: relative;
       z-index: 1;
@@ -97,7 +96,6 @@
       padding: 16px 16px 56px;
     }
 
-    /* Thanh tiêu đề trên cùng */
     .dau-trang {
       display: flex;
       flex-wrap: wrap;
@@ -144,7 +142,6 @@
       font-weight: 700;
     }
 
-    /* Thẻ giấy Sticker */
     .the {
       background: var(--giay);
       border: 3px solid var(--vien);
@@ -163,7 +160,6 @@
       font-size: 0.92rem;
     }
 
-    /* Nút nổi 3D Cartoon Sticker */
     .nut {
       display: inline-flex;
       align-items: center;
@@ -203,7 +199,6 @@
     .nut-do { background: var(--do); color: #fff; }
     .nut-nho { font-size: 0.86rem; padding: 6px 11px; border-radius: 11px; box-shadow: 0 3px 0 var(--vien); }
 
-    /* Ô nhập liệu */
     .o-nhap, .o-van-ban, .o-chon {
       width: 100%;
       font-family: var(--chu);
@@ -224,7 +219,6 @@
       line-height: 1.45;
     }
 
-    /* Lưới 2 cột cho phần nhập mã & Google Sheets */
     .luoi-nhap {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -242,7 +236,6 @@
       margin-top: 10px;
     }
 
-    /* Hộp báo trạng thái giải mã / lỗi checksum */
     .thong-bao-loi {
       margin-top: 10px;
       background: var(--do-nhat);
@@ -262,7 +255,6 @@
       font-weight: 700;
     }
 
-    /* Lưới 4 chỉ số KPI tổng quan */
     .luoi-kpi {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -310,7 +302,6 @@
       color: var(--mo);
     }
 
-    /* Thanh công cụ lọc lớp & xuất dữ liệu */
     .thanh-cong-cu {
       display: flex;
       flex-wrap: wrap;
@@ -350,7 +341,6 @@
       font-size: 0.9rem;
     }
 
-    /* Bảng xếp hạng học sinh */
     .bang-cuon {
       width: 100%;
       overflow-x: auto;
@@ -431,7 +421,6 @@
       font-weight: 700;
     }
 
-    /* Thống kê 14 dạng bài & Dạng bài cả lớp hay sai */
     .canh-bao-yeu {
       background: var(--do-nhat);
       border: 3px solid var(--do);
@@ -502,7 +491,6 @@
       flex-shrink: 0;
     }
 
-    /* Modal chi tiết học sinh */
     .man-che {
       position: fixed;
       inset: 0;
@@ -527,7 +515,6 @@
       animation: vao 0.2s ease-out;
     }
 
-    /* Toast thông báo (thay hoàn toàn alert()) */
     #toasts {
       position: fixed;
       top: 14px;
@@ -579,7 +566,6 @@
 </head>
 <body>
   <div class="khung-gv">
-    <!-- Đầu trang -->
     <header class="dau-trang">
       <div class="dau-trai">
         <div class="logo-gv" aria-hidden="true">📊</div>
@@ -594,9 +580,7 @@
       </div>
     </header>
 
-    <!-- Khu vực nhập mã HT1- & Tải Google Sheets -->
     <section class="luoi-nhap">
-      <!-- Khối 1: Dán hàng loạt mã HT1- -->
       <div class="the">
         <h2>🔑 Dán mã kết quả học sinh (HT1-...)</h2>
         <p style="font-size:0.88rem;color:var(--mo);margin-top:0">
@@ -613,11 +597,10 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         <div id="trang-thai-giai-ma"></div>
       </div>
 
-      <!-- Khối 2: Tải tự động từ Google Sheets (Apps Script) -->
       <div class="the">
         <h2>☁️ Tải từ Google Sheets</h2>
         <p style="font-size:0.88rem;color:var(--mo);margin-top:0">
-          Nếu đã triển khai Google Apps Script (<code>Code.gs</code>), dán link Web App <code>/exec</code> và mật khẩu để gộp điểm tự động.
+          Đã gắn sẵn đường link Google Apps Script của bạn — chỉ cần nhập mật khẩu giáo viên (mặc định <code>123456</code>) rồi bấm tải.
         </p>
         <label for="inp-url-gs" style="font-weight:800;font-size:0.86rem;display:block;margin-bottom:4px">Link Google Apps Script (/exec):</label>
         <input id="inp-url-gs" type="url" class="o-nhap" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:10px">
@@ -636,7 +619,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
       </div>
     </section>
 
-    <!-- 4 thẻ KPI tổng quan -->
     <section class="luoi-kpi" id="khu-kpi">
       <div class="the-kpi">
         <div class="kpi-ic" style="background:#dff2ff">👩‍🎓</div>
@@ -668,7 +650,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
       </div>
     </section>
 
-    <!-- Bảng xếp hạng học sinh -->
     <section class="the">
       <div class="thanh-cong-cu">
         <div>
@@ -681,7 +662,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         </div>
       </div>
 
-      <!-- Bộ lọc nhanh theo lớp & tìm tên -->
       <div class="thanh-cong-cu" style="background:var(--giay-2);border:2.5px solid var(--vien);border-radius:14px;padding:10px 12px">
         <div class="bo-loc-lop" id="bo-loc-lop">
           <span style="font-weight:800;font-size:0.88rem">Lọc lớp:</span>
@@ -717,7 +697,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
       </div>
     </section>
 
-    <!-- Thống kê: Dạng bài cả lớp hay sai -->
     <section class="the">
       <h2>📉 Thống Kê "Dạng Bài Cả Lớp Hay Sai" (14 Dạng Chương 1)</h2>
       <p style="font-size:0.88rem;color:var(--mo);margin-top:0">
@@ -730,7 +709,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
     </section>
   </div>
 
-  <!-- Modal chi tiết học sinh & Toasts -->
   <div id="lop-phu"></div>
   <div id="toasts" aria-live="polite"></div>
 
@@ -741,7 +719,7 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
     window.CAU_HINH = {
       giaoVien: "Thầy / Cô Toán 7",
       truong: "Vương Quốc Hữu Tỉ",
-      urlKetQua: ""
+      urlKetQua: "https://script.google.com/macros/s/AKfycbz-jc-urDPqV36Zc1wC7aVqobOfuFrDYp1rETkEOxoK6drPdb26CCApR4WGhkNhQv-quQ/exec"
     };
 
     window.COT_TRUYEN = {
@@ -811,10 +789,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         return new TextDecoder().decode(bytes);
       }
 
-      /**
-       * Đóng gói 13 trường thành chuỗi mã HT1-<base64url>-<fnv1a6>
-       * Dùng cho chức năng tạo dữ liệu mẫu chuẩn xác 100%.
-       */
       function taoTuBanGhi(rec) {
         var dangArr = window.COT_TRUYEN.DANG.map(function (_, idx) {
           var t = (rec.dang && rec.dang[idx]) || { d: 0, s: 0 };
@@ -840,10 +814,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         return "HT1-" + payload + "-" + chk;
       }
 
-      /**
-       * Giải mã chuỗi HT1- và xác thực checksum FNV-1a 6 ký tự.
-       * Trả về null nếu sai định dạng hoặc sai checksum (dù chỉ sửa 1 ký tự).
-       */
       function giai(ma) {
         if (!ma || typeof ma !== "string") return null;
         var m = ma.trim().match(/^HT1-([A-Za-z0-9_-]+)-([a-z0-9]{6})$/);
@@ -884,10 +854,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         }
       }
 
-      /**
-       * Quét tất cả token bắt đầu bằng HT1- trong đoạn văn bản (Zalo/Messenger),
-       * loại bỏ dấu câu thừa ở cuối để phát hiện cả mã hợp lệ lẫn mã bị lỗi 1 ký tự.
-       */
       function timTatCaToken(text) {
         if (!text) return [];
         var matches = String(text).match(/HT1-[^\s,;)\]}!?"]+/g);
@@ -912,6 +878,7 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
       var CT = window.COT_TRUYEN;
       var MKQ = window.MaKetQua;
       var CFG_KEY = "htq-gv-cau-hinh-v1";
+      var DEFAULT_GS_URL = (window.CAU_HINH && window.CAU_HINH.urlKetQua) || "";
 
       var $oDanMa = document.getElementById("o-dan-ma");
       var $ttGiaiMa = document.getElementById("trang-thai-giai-ma");
@@ -928,10 +895,9 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
       var $lopPhu = document.getElementById("lop-phu");
       var $toasts = document.getElementById("toasts");
 
-      // Kho dữ liệu riêng biệt từ 2 nguồn (dán tay & Google Sheets) để gộp sạch sẽ
-      var nguonSheets = []; // [{ ma, capNhat }]
-      var dsTongHop = [];   // Danh sách đã giải mã, khử trùng và xếp hạng
-      var lopDangChon = ""; // "" = tất cả lớp
+      var nguonSheets = [];
+      var dsTongHop = [];
+      var lopDangChon = "";
       var tuKhoaTim = "";
 
       function escapeHtml(s) {
@@ -976,11 +942,13 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
           var raw = localStorage.getItem(CFG_KEY);
           if (raw) {
             var c = JSON.parse(raw);
-            if (c.url) $inpUrl.value = c.url;
-          } else if (window.CAU_HINH && window.CAU_HINH.urlKetQua) {
-            $inpUrl.value = window.CAU_HINH.urlKetQua;
+            $inpUrl.value = c.url || DEFAULT_GS_URL;
+          } else {
+            $inpUrl.value = DEFAULT_GS_URL;
           }
-        } catch (e) {}
+        } catch (e) {
+          $inpUrl.value = DEFAULT_GS_URL;
+        }
       }
 
       function luuCauHinh() {
@@ -989,30 +957,20 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         } catch (e) {}
       }
 
-      /**
-       * So sánh 2 bản ghi cùng (tên + lớp) để giữ lại bản MỚI NHẤT.
-       * Trả về true nếu b mới hơn (hoặc bằng nhưng xuất hiện sau) a.
-       */
       function banGhiMoiHon(a, b) {
         if (b._ts && a._ts && b._ts !== a._ts) return b._ts > a._ts;
         if (b.ngay && a.ngay && b.ngay !== a.ngay) return b.ngay > a.ngay;
         if (b._ts && !a._ts) return true;
         if (a._ts && !b._ts) return false;
-        // Cùng ngày và không có timestamp cụ thể: ưu tiên bản ghi có tiến độ cao hơn hoặc xuất hiện sau
         if (b.xp !== a.xp) return b.xp > a.xp;
         if (b.sao !== a.sao) return b.sao > a.sao;
         return b._order >= a._order;
       }
 
-      /**
-       * Giải mã toàn bộ mã từ ô dán + Google Sheets, kiểm tra checksum,
-       * khử trùng theo (ten + '|' + lop).toLowerCase() và xếp hạng.
-       */
       function tongHopDuLieu(hienThongBao) {
         var tokensDan = MKQ.timTatCaToken($oDanMa.value);
         var tatCaNguon = [];
 
-        // Đưa nguồn Google Sheets vào trước, sau đó đến mã dán tay
         nguonSheets.forEach(function (item, idx) {
           var ts = item.capNhat ? new Date(item.capNhat).getTime() : 0;
           tatCaNguon.push({ ma: item.ma, ts: isNaN(ts) ? 0 : ts, capNhat: item.capNhat || "", order: idx });
@@ -1036,7 +994,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
           hopLe.push(rec);
         });
 
-        // Khử trùng theo (ten + '|' + lop).toLowerCase(), chỉ giữ bản mới nhất
         var mapGop = {};
         var soTrung = 0;
         hopLe.forEach(function (rec) {
@@ -1053,7 +1010,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
 
         dsTongHop = Object.keys(mapGop).map(function (k) { return mapGop[k]; });
 
-        // Xếp hạng: Sao giảm dần -> XP giảm dần -> Số câu đúng giảm dần -> Tỉ lệ đúng giảm dần
         dsTongHop.sort(function (a, b) {
           if (b.sao !== a.sao) return b.sao - a.sao;
           if (b.xp !== a.xp) return b.xp - a.xp;
@@ -1061,7 +1017,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
           return tinhTiLe(b.dung, b.sai) - tinhTiLe(a.dung, a.sai);
         });
 
-        // Hiển thị trạng thái giải mã và báo mã sai checksum nếu có
         var htmlStatus = "";
         if (tatCaNguon.length > 0) {
           htmlStatus +=
@@ -1131,7 +1086,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         $btnChepTsv.disabled = ds.length === 0;
         $btnTaiCsv.disabled = ds.length === 0;
 
-        // Cập nhật KPI
         var tongSao = 0, tongDung = 0, tongSai = 0;
         ds.forEach(function (r) {
           tongSao += r.sao;
@@ -1142,7 +1096,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         document.getElementById("kpi-sao").textContent = ds.length ? (tongSao / ds.length).toFixed(1) : "0";
         document.getElementById("kpi-dung").textContent = tinhTiLe(tongDung, tongSai) + "%";
 
-        // Vẽ bảng xếp hạng
         if (ds.length === 0) {
           $thanBang.innerHTML =
             '<tr><td colspan="10" class="trong-rong">' +
@@ -1180,10 +1133,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         veThongKeDangBai(ds);
       }
 
-      /**
-       * Thống kê 14 dạng bài cho danh sách học sinh đang lọc.
-       * Cảnh báo dạng bài yếu theo đúng Mục T7: tổng lượt >= 3 và tỉ lệ đúng < 60%.
-       */
       function veThongKeDangBai(ds) {
         if (ds.length === 0) {
           document.getElementById("kpi-yeu").textContent = "0";
@@ -1244,7 +1193,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         }).join("");
       }
 
-      /* Modal chi tiết 1 học sinh khi giáo viên bấm vào dòng trong bảng */
       function moChiTietHocSinh(r, hang) {
         var nv = CT.LOP_NHAN_VAT[r.idxLopNV] || CT.LOP_NHAN_VAT[0];
         var pct = tinhTiLe(r.dung, r.sai);
@@ -1289,9 +1237,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         });
       }
 
-      /* ==========================================================================
-         4. TẢI DỮ LIỆU TỰ ĐỘNG TỪ GOOGLE APPS SCRIPT (MỤC T7)
-         ========================================================================== */
       function taiTuGoogleSheets() {
         var url = $inpUrl.value.trim();
         var khoa = $inpKhoa.value.trim();
@@ -1331,9 +1276,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
           });
       }
 
-      /* ==========================================================================
-         5. SAO CHÉP BẢNG (TSV DÁN VÀO EXCEL) & TẢI FILE CSV (CÓ UTF-8 BOM)
-         ========================================================================== */
       function taoMangXuat(ds) {
         var header = ["Hạng", "Họ tên", "Lớp", "Nhân vật", "Cấp độ", "XP", "Sao", "Vùng", "Huy hiệu", "Số câu đúng", "Số câu sai", "Tỉ lệ đúng (%)", "Ngày"];
         var rows = [header];
@@ -1393,7 +1335,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
           }).join(",");
         }).join("\r\n");
 
-        // BẮT BUỘC thêm ký tự UTF-8 BOM (\uFEFF) ở đầu để Excel không lỗi dấu tiếng Việt
         var blob = new Blob(["\uFEFF" + csvBody], { type: "text/csv;charset=utf-8;" });
         var url = URL.createObjectURL(blob);
         var now = new Date();
@@ -1411,9 +1352,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         toast("📥 Đã tải file CSV chuẩn UTF-8 BOM!");
       }
 
-      /* ==========================================================================
-         6. TẠO DỮ LIỆU MẪU HỢP LỆ 100% (KÈM BẢN TRÙNG ĐỂ MINH HOẠ KHỬ TRÙNG)
-         ========================================================================== */
       function napDuLieuMau() {
         var mauBanGhi = [
           {
@@ -1425,7 +1363,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
             dang: [{d:6,s:1},{d:5,s:1},{d:6,s:2},{d:5,s:0},{d:7,s:2},{d:6,s:1},{d:5,s:2},{d:5,s:2},{d:4,s:1},{d:4,s:3},{d:5,s:2},{d:3,s:2},{d:4,s:1},{d:3,s:1}]
           },
           {
-            // Bản cũ hơn của Trần Gia Bảo (ngày 30/11) để kiểm chứng chức năng tự gộp giữ bản mới nhất
             ten: "Trần Gia Bảo", lop: "7A1", idxLopNV: 0, cap: 4, xp: 920, sao: 33, vung: 2, huyHieu: 6, dung: 34, sai: 12, ngay: "20261130",
             dang: [{d:5,s:1},{d:4,s:1},{d:5,s:2},{d:4,s:0},{d:6,s:2},{d:5,s:2},{d:5,s:4},{d:0,s:0},{d:0,s:0},{d:0,s:0},{d:0,s:0},{d:0,s:0},{d:0,s:0},{d:0,s:0}]
           },
@@ -1451,7 +1388,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
           }
         ];
 
-        // Mô phỏng đoạn tin nhắn Zalo lớp học có kèm chữ thừa xung quanh mã HT1-
         var lines = mauBanGhi.map(function (rec) {
           var ma = MKQ.taoTuBanGhi(rec);
           return "[Zalo] " + rec.ten + " (" + rec.lop + ") nộp bài: " + ma;
@@ -1461,9 +1397,6 @@ Gia Bảo 7A1: HT1-MS...-..."></textarea>
         tongHopDuLieu(true);
       }
 
-      /* ==========================================================================
-         7. GẮN SỰ KIỆN
-         ========================================================================== */
       document.getElementById("btn-giai-ma").addEventListener("click", function () { tongHopDuLieu(true); });
       document.getElementById("btn-mau").addEventListener("click", napDuLieuMau);
       document.getElementById("btn-mau-top").addEventListener("click", napDuLieuMau);
