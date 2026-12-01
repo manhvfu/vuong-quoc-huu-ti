@@ -1037,7 +1037,6 @@
         return new Frac(numer, denom);
       }
 
-      /* Tokenizer */
       function tokenize(input) {
         var s = String(input)
           .replace(/[\u2212\u2013\u2014]/g, "-")
@@ -1090,7 +1089,6 @@
         return tokens;
       }
 
-      /* 7-level Recursive-descent Parser: top -> add -> mul -> unary -> frac -> pow -> atom */
       function parse(input) {
         var tokens = tokenize(input);
         var pos = 0;
@@ -1216,7 +1214,6 @@
         throw new Error("Không thể tính node loại " + node.type);
       }
 
-      /* Giải phương trình bậc nhất qua sai phân 5 điểm [0, 1, 2, -3, 7] */
       function solveX(astOrStr) {
         var ast = typeof astOrStr === "string" ? parse(astOrStr) : astOrStr;
         if (ast.type !== "cmp" || ast.items.length !== 2 || ast.ops[0] !== "=") return null;
@@ -1234,7 +1231,6 @@
         return vals[0].neg().div(slope);
       }
 
-      /* Kiểm tra phân số nhập vào đã tối giản chưa: gcd(|a|, b) === 1 && b > 1 */
       function literalReduced(ast) {
         if (!ast) return false;
         if (ast.type === "group") return literalReduced(ast.body);
@@ -1260,7 +1256,6 @@
         return false;
       }
 
-      /* Chuyển AST sang LaTeX đẹp */
       function astToLatex(node) {
         if (node.type === "num") return node.raw.replace(".", ",");
         if (node.type === "var") return node.name;
@@ -1380,7 +1375,6 @@
       function render(text) {
         var tokens = [];
         var raw = String(text == null ? "" : text);
-        // Tách {{expr}} và $LaTeX$ trước khi escapeHtml
         var replaced = raw.replace(/\{\{([^}]+)\}\}|\$([^$]+)\$/g, function (_, expr, latex) {
           var idx = tokens.length;
           if (expr !== undefined) {
@@ -1527,7 +1521,6 @@
           if (bat) { moKhoa(); this.bam(); }
           return bat;
         },
-        /* 21 Hiệu ứng âm thanh đúng Mục T6 */
         bam: function () { tone(660, 0, 0.06, "triangle", 0.18); },
         chon: function () { tone(520, 0, 0.05, "square", 0.1); tone(780, 0.05, 0.06, "square", 0.1); },
         tha: function () { tone(330, 0, 0.08, "triangle", 0.15, 440); },
@@ -1567,7 +1560,7 @@
     window.CAU_HINH = {
       giaoVien: "Thầy / Cô Toán 7",
       truong: "Vương Quốc Hữu Tỉ",
-      urlKetQua: ""
+      urlKetQua: "https://script.google.com/macros/s/AKfycbz-jc-urDPqV36Zc1wC7aVqobOfuFrDYp1rETkEOxoK6drPdb26CCApR4WGhkNhQv-quQ/exec"
     };
 
     window.COT_TRUYEN = {
@@ -1728,7 +1721,6 @@
        Vùng 1: 22 câu | Vùng 2: 22 câu | Vùng 3: 21 câu | Vùng 4: 31 câu | Vùng 5: 31 câu
        ========================================================================== */
     window.CAU_HOI = [
-      /* ==================== VÙNG 1: LÀNG TẬP HỢP Q (22 CÂU: V1-01 .. V1-22) ==================== */
       {
         id: "V1-01", vung: 1, loai: "trac-nghiem", dang: "khai-niem", muc: 1,
         de: "Tập hợp các số hữu tỉ được kí hiệu là gì?",
@@ -1953,7 +1945,6 @@
         loiSai: "Nhầm lẫn nhiệt độ âm càng nhỏ thì càng nóng."
       },
 
-      /* ==================== VÙNG 2: THÀNH BỐN PHÉP TÍNH (22 CÂU: V2-01 .. V2-22) ==================== */
       {
         id: "V2-01", vung: 2, loai: "trac-nghiem", dang: "cong-tru", muc: 1,
         de: "Kết quả của phép tính {{-3/5 + 1/5}} là:",
@@ -2165,7 +2156,7 @@
         de: "Sắp xếp kết quả các phép nhân/chia sau theo thứ tự **giảm dần**:",
         so: ["(-2/3)*(-3/2)", "(-1/2)*2", "3/4 : 3/2", "(-3/5) : (3/5)"],
         chieu: "giam",
-        goiY: "Tính giá trị: 1; -1; 0,5; -1? Lưu ý kiểm tra lại: 1 > 0,5 > -1. Ta đổi 1 phép tính để 4 số phân biệt.",
+        goiY: "Tính giá trị từng biểu thức trước khi xếp từ lớn đến bé.",
         loiGiai: ["Kiểm tra giá trị các biểu thức và xếp từ lớn đến bé."],
         loiSai: "Nhầm dấu tích hai số âm."
       },
@@ -2179,7 +2170,6 @@
         loiSai: "Chọn nhầm $60\\text{ km}$ (quãng đường đã đi)."
       },
 
-      /* ==================== VÙNG 3: RỪNG LUỸ THỪA (21 CÂU: V3-01 .. V3-21) ==================== */
       {
         id: "V3-01", vung: 3, loai: "trac-nghiem", dang: "luy-thua", muc: 1,
         de: "Giá trị của luỹ thừa {{(-2/3)^2}} là:",
@@ -2401,7 +2391,6 @@
         loiSai: "Tính nhầm diện tích $a^2$ thay vì thể tích $a^3$."
       },
 
-      /* ==================== VÙNG 4: NÚI THỨ TỰ & CHUYỂN VẾ (31 CÂU: V4-01 .. V4-31) ==================== */
       {
         id: "V4-01", vung: 4, loai: "trac-nghiem", dang: "thu-tu", muc: 1,
         de: "Với biểu thức không có dấu ngoặc gồm cộng, trừ, nhân, chia và luỹ thừa, thứ tự thực hiện đúng là:",
@@ -2564,15 +2553,15 @@
       {
         id: "V4-17", vung: 4, loai: "sap-xep", dang: "thu-tu", muc: 2,
         de: "Sắp xếp giá trị các biểu thức sau theo thứ tự **tăng dần**:",
-        so: ["1 - 2 * 1/2", "1/2 + 1/2 * 2", "1/4 - (1/2)^2 - 1", "2 - 1/2"],
+        so: ["1 - 2 * 1/2", "1/2 + 1/2 * 2", "1/4 - (1/2)^2 - 1", "1/2"],
         chieu: "tang",
-        goiY: "Tính từng biểu thức: 0; 1,5; -1; 1,5? Kiểm tra: 0; 3/2; -1; 3/2 -> đổi số cuối thành 1/2.",
-        loiGiai: ["Tính đúng thứ tự phép tính rồi sắp xếp từ bé đến lớn."],
+        goiY: "Tính từng biểu thức: 0; 1,5; -1; 0,5.",
+        loiGiai: ["Thứ tự tăng dần: {{-1 < 0 < 1/2 < 3/2}}."],
         loiSai: "Không làm phép nhân trước phép cộng trừ."
       },
       {
         id: "V4-18", vung: 4, loai: "sap-xep", dang: "chuyen-ve", muc: 2,
-        de: "Sắp xếp các nghiệm $x$ tìm được (tương ứng giá trị bên dưới) theo thứ tự **giảm dần**:",
+        de: "Sắp xếp các giá trị sau theo thứ tự **giảm dần**:",
         so: ["3/4 - 1/4", "-1/2 - 1/2", "1 + 1/3", "-1/4"],
         chieu: "giam",
         goiY: "Tính giá trị: 1/2; -1; 4/3; -1/4.",
@@ -2730,7 +2719,6 @@
         loiSai: "Chỉ xét trường hợp dương và quên $x = 0$."
       },
 
-      /* ==================== VÙNG 5: LÂU ĐÀI PHONG ẤN & BOSS 2 PHA (31 CÂU: V5-01 .. V5-31) ==================== */
       {
         id: "V5-01", vung: 5, loai: "trac-nghiem", dang: "tinh-chat", muc: 2,
         de: "Tính nhanh giá trị biểu thức: {{(-3/7) * 5/11 + (-3/7) * 6/11 + 3/7}}",
@@ -3102,7 +3090,6 @@
         return new Frac(n, d);
       }
 
-      /* Sinh 3 phương án nhiễu thông minh khác đáp án đúng và khác nhau đôi một bằng Frac.eq() */
       function buildOptions(correctFrac, candidates) {
         var opts = [correctFrac];
         var pool = (candidates || []).slice();
@@ -3132,7 +3119,6 @@
           if (!opts.some(function (o) { return o.eq(f); })) opts.push(f);
         }
 
-        // Xáo trộn và tìm dapAn A..D
         var tagged = opts.map(function (f, idx) { return { f: f, ok: idx === 0 }; });
         for (var k = tagged.length - 1; k > 0; k--) {
           var j = Math.floor(Math.random() * (k + 1));
@@ -3147,14 +3133,11 @@
         return { phuongAn: phuongAn, dapAn: dapAn };
       }
 
-      /* 14 MẪU SINH NGẪU NHIÊN */
       var MAU = {
-        /* 1. so-doi */
         "so-doi": function (vung, muc) {
           var f = randFrac(muc, false, true);
           var ans = f.neg();
-          var asDien = Math.random() < 0.5;
-          if (asDien) {
+          if (Math.random() < 0.5) {
             return {
               id: genId("so-doi"), vung: vung, loai: "dien", dang: "so-doi", muc: muc,
               de: "Tìm số đối của số hữu tỉ {{" + f.toString() + "}} (viết phân số tối giản):",
@@ -3175,7 +3158,6 @@
           };
         },
 
-        /* 2. so-sanh */
         "so-sanh": function (vung, muc) {
           var a = randFrac(muc, false, true);
           var b = randFrac(muc, false, true);
@@ -3183,7 +3165,6 @@
           while (a.eq(b) && guard < 15) { b = randFrac(muc, false, true); guard++; }
           var cmp = a.cmp(b);
           var sym = cmp < 0 ? "<" : ">";
-          var letters = ["A", "B", "C", "D"];
           var pa = ["$<$", "$>$", "$=$", "$\\ge$"];
           var dapAn = cmp < 0 ? "A" : "B";
           return {
@@ -3196,7 +3177,6 @@
           };
         },
 
-        /* 3. truc-so */
         "truc-so": function (vung, muc) {
           var m = pick(muc === 1 ? [2, 3] : muc === 2 ? [2, 3, 4] : [3, 4, 5]);
           var tu = -2, den = 2;
@@ -3213,7 +3193,6 @@
           };
         },
 
-        /* 4. sap-xep */
         "sap-xep": function (vung, muc) {
           var arr = [];
           var guard = 0;
@@ -3236,7 +3215,6 @@
           };
         },
 
-        /* 5. cong-tru */
         "cong-tru": function (vung, muc) {
           var a = randFrac(muc, false, true);
           var b = randFrac(muc, false, true);
@@ -3264,7 +3242,6 @@
           };
         },
 
-        /* 6. nhan-chia */
         "nhan-chia": function (vung, muc) {
           var a = randFrac(muc, false, true);
           var b = randFrac(muc, false, true);
@@ -3292,7 +3269,6 @@
           };
         },
 
-        /* 7. thap-phan */
         "thap-phan": function (vung, muc) {
           var d = pick(muc === 1 ? [2, 4, 5] : [4, 5, 8, 10]);
           var n = rInt(1, muc === 1 ? 5 : 9);
@@ -3309,7 +3285,6 @@
           };
         },
 
-        /* 8. nhiet-do */
         "nhiet-do": function (vung, muc) {
           var sang = rInt(-6, -1);
           var tang = rInt(3, 10);
@@ -3325,7 +3300,6 @@
           };
         },
 
-        /* 9. luy-thua */
         "luy-thua": function (vung, muc) {
           var d = pick([2, 3, 4]);
           var n = rInt(1, 3);
@@ -3345,7 +3319,6 @@
           };
         },
 
-        /* 10. cung-co-so */
         "cung-co-so": function (vung, muc) {
           var base = pick(["1/2", "-2/3", "3/5", "-1/4"]);
           var isMul = Math.random() < 0.5;
@@ -3371,7 +3344,6 @@
           };
         },
 
-        /* 11. lt-cua-lt */
         "lt-cua-lt": function (vung, muc) {
           var base = pick(["2/3", "-1/2", "3/4", "-2/5"]);
           var m = rInt(2, 4), n = rInt(2, 4);
@@ -3396,7 +3368,6 @@
           };
         },
 
-        /* 12. chuyen-ve */
         "chuyen-ve": function (vung, muc) {
           var a = randFrac(muc, false, false);
           var b = randFrac(muc, false, true);
@@ -3422,7 +3393,6 @@
           };
         },
 
-        /* 13. thu-tu */
         "thu-tu": function (vung, muc) {
           var a = randFrac(1, false, true);
           var b = randFrac(1, false, false);
@@ -3440,7 +3410,6 @@
           };
         },
 
-        /* 14. dau-ngoac */
         "dau-ngoac": function (vung, muc) {
           var a = randFrac(muc, false, false);
           var b = randFrac(muc, false, false);
@@ -3506,7 +3475,6 @@
         return a;
       }
 
-      /* Bộ kéo thả dùng chung (Pointer Events + nút ▲/▼) cho sap-xep & thu-tu-buoc */
       function buildSortable(container, itemsHtml, onOrderChange) {
         var order = itemsHtml.map(function (_, i) { return i; });
         var locked = false;
@@ -3593,7 +3561,6 @@
           if (onOrderChange) onOrderChange(order.slice());
         }
 
-        // Xáo trộn ban đầu đảm bảo khác [0,1,2,...] nếu có >= 2 phần tử
         if (order.length > 1) {
           var tries = 0;
           do {
@@ -3627,7 +3594,6 @@
           khoa: function () { done = true; }
         };
 
-        /* 1. TRẮC NGHIỆM */
         if (cau.loai === "trac-nghiem") {
           var letters = ["A", "B", "C", "D"];
           var correctOrigIdx = letters.indexOf(cau.dapAn);
@@ -3685,7 +3651,6 @@
           return ctrl;
         }
 
-        /* 2. ĐÚNG / SAI */
         if (cau.loai === "dung-sai") {
           var choices = cau.y.map(function () { return null; });
           var lockedRows = cau.y.map(function () { return false; });
@@ -3752,7 +3717,6 @@
           return ctrl;
         }
 
-        /* 3. ĐIỀN SỐ + BÀN PHÍM ẢO + PREVIEW KATEX */
         if (cau.loai === "dien") {
           var nhac = document.createElement("div");
           nhac.className = "dien-nhac";
@@ -3850,7 +3814,6 @@
           return ctrl;
         }
 
-        /* 4. SẮP XẾP SỐ */
         if (cau.loai === "sap-xep") {
           var dsEl = document.createElement("div");
           dsEl.className = "keo-ds";
@@ -3888,7 +3851,6 @@
           return ctrl;
         }
 
-        /* 5. THỨ TỰ BƯỚC */
         if (cau.loai === "thu-tu-buoc") {
           var dsEl2 = document.createElement("div");
           dsEl2.className = "keo-ds";
@@ -3914,7 +3876,6 @@
           return ctrl;
         }
 
-        /* 6. TRỤC SỐ SVG KÉO ĐƯỢC (viewBox 0 0 400 116, getScreenCTM().inverse()) */
         if (cau.loai === "truc-so") {
           var L = 26, R = 374, Y = 62;
           var fTu = PS.valueOf(cau.tu);
@@ -3940,7 +3901,6 @@
           svg.setAttribute("viewBox", "0 0 400 116");
           svg.setAttribute("class", "truc-svg");
 
-          // Đường trục chính + mũi tên
           var line = document.createElementNS(svgNS, "line");
           line.setAttribute("x1", String(L - 10));
           line.setAttribute("y1", String(Y));
@@ -3987,7 +3947,6 @@
             }
           });
 
-          // Điểm kéo đỏ
           var marker = document.createElementNS(svgNS, "circle");
           marker.setAttribute("cy", String(Y));
           marker.setAttribute("r", "12");
@@ -4091,11 +4050,10 @@
           return ctrl;
         }
 
-        /* 7. GHÉP ĐÔI */
         if (cau.loai === "ghep") {
           var n = cau.cap.length;
           var rightOrder = shuffle(cau.cap.map(function (c, i) { return { text: c.phai, orig: i }; }));
-          var pairs = {}; // leftIdx -> rightPos
+          var pairs = {};
           var lockedLeft = {};
           var selLeft = null;
 
@@ -4149,7 +4107,6 @@
             b.innerHTML = HT.value(rObj.text);
             b.addEventListener("click", function () {
               if (done) return;
-              // Nếu ô phải đã ghép với 1 ô trái không khóa -> gỡ ra
               var existingL = null;
               Object.keys(pairs).forEach(function (lKey) {
                 if (pairs[lKey] === rPos) existingL = parseInt(lKey, 10);
@@ -4211,7 +4168,6 @@
           return ctrl;
         }
 
-        /* 8. BẮT LỖI SAI */
         if (cau.loai === "bat-loi") {
           var dau = document.createElement("div");
           dau.className = "bat-loi-dau";
@@ -4608,7 +4564,6 @@
         veHud();
       }
 
-      /* HUD & Bottom Nav */
       function veHud() {
         if (!S.ten) { $hud.hidden = true; return; }
         $hud.hidden = false;
@@ -4666,9 +4621,6 @@
 
       function dongModal() { $lopPhu.innerHTML = ""; }
 
-      /* ======================================================================
-         MÀN 1: MỞ ĐẦU & MÀN CỐT TRUYỆN (3 SLIDE)
-         ====================================================================== */
       function manMoDau() {
         $hud.hidden = true;
         veNav(false);
@@ -4679,7 +4631,7 @@
             '<h1 class="tieu-de-game">VƯƠNG QUỐC HỮU TỈ</h1>' +
             '<div class="phu-de-game">Toán 7 • Chương 1: Tập hợp số hữu tỉ <span class="chu-bb">ℚ</span></div>' +
             '<div class="the" style="text-align:left">' +
-              '<p style="margin:0 0 12px">🦉 <b>Cụ Cú Mèo:</b> Người sáng tạo: Trương Văn Mạnh</p>' +
+              '<p style="margin:0 0 12px">🦉 <b>Cụ Cú Mèo:</b> 5 Vùng đất đang chờ Nhà Thám Hiểm giải cứu! Hãy vượt qua 30 thử thách và đánh bại Boss 2 Pha ở Lâu Đài Phong Ấn!</p>' +
               '<div style="display:flex;flex-direction:column;gap:10px">' +
                 (S.ten ? '<button type="button" id="btn-tiep" class="nut nut-xanh nut-to">▶️ Chơi tiếp (' + HT.escapeHtml(S.ten) + ")</button>" : "") +
                 '<button type="button" id="btn-bat-dau" class="nut nut-chinh nut-to">⚔️ Bắt đầu phiêu lưu</button>' +
@@ -4720,9 +4672,6 @@
         });
       }
 
-      /* ======================================================================
-         MÀN 2: TẠO NHÂN VẬT
-         ====================================================================== */
       function manTaoNV() {
         $hud.hidden = true;
         veNav(false);
@@ -4784,14 +4733,12 @@
           S.lopNV = chonLop;
           S.avatar = chonAvt;
           luu();
+          guiKetQua();
           AT.sfxMoKhoa();
           manTheGioi();
         });
       }
 
-      /* ======================================================================
-         MÀN 3: BẢN ĐỒ THẾ GIỚI (ĐỦ 5 VÙNG - MỞ KHÓA TUẦN TỰ)
-         ====================================================================== */
       function manTheGioi() {
         tabHienTai = "the-gioi";
         veHud();
@@ -4835,9 +4782,6 @@
         });
       }
 
-      /* ======================================================================
-         MÀN 4: BẢN ĐỒ VÙNG (6 ẢI)
-         ====================================================================== */
       function manVung(vungId) {
         var vung = CT.VUNG.find(function (v) { return v.id === vungId; });
         if (!vung) return manTheGioi();
@@ -4890,7 +4834,6 @@
         });
       }
 
-      /* Hộp chọn độ khó */
       function hopChonMuc(vungId, aiIdx) {
         var vung = CT.VUNG.find(function (v) { return v.id === vungId; });
         var ai = vung.ai[aiIdx];
@@ -4918,13 +4861,9 @@
         document.getElementById("btn-dong-hop").addEventListener("click", function () { AT.bam(); dongModal(); });
       }
 
-      /* ======================================================================
-         CHIẾN ĐẤU (Ải thường, Boss 1/2 pha, Đấu trí 60s, Hang ôn tập)
-         ====================================================================== */
       function chonCau(vungId, aiIdx, muc, soLuong) {
         var n = soLuong || 4;
         var pool = window.CAU_HOI.filter(function (c) { return c.vung === vungId; });
-        // Ưu tiên câu ít gặp theo S.daXem[q.id] và ưu tiên gần mức độ chọn
         pool.sort(function (a, b) {
           var seenDiff = (S.daXem[a.id] || 0) - (S.daXem[b.id] || 0);
           if (seenDiff !== 0) return seenDiff;
@@ -5126,7 +5065,6 @@
         if (!$vp) return;
         $vp.innerHTML = "";
 
-        // 1. Gợi ý (Miễn phí Pháp sư hoặc túi đồ)
         var bGY = document.createElement("button");
         bGY.type = "button";
         bGY.className = "nut nut-nho nut-phu";
@@ -5143,7 +5081,6 @@
         });
         $vp.appendChild(bGY);
 
-        // 2. 50:50
         if (cau.loai === "trac-nghiem") {
           var bNam = document.createElement("button");
           bNam.type = "button";
@@ -5156,7 +5093,6 @@
           $vp.appendChild(bNam);
         }
 
-        // 3. Ống nhòm (kỹ năng Thám hiểm)
         if (B.ongNhom > 0) {
           var bON = document.createElement("button");
           bON.type = "button";
@@ -5169,7 +5105,6 @@
           $vp.appendChild(bON);
         }
 
-        // 4. Bỏ qua (boQua)
         if (B.loai !== "dau-tri") {
           var bBQ = document.createElement("button");
           bBQ.type = "button";
@@ -5185,7 +5120,6 @@
           $vp.appendChild(bBQ);
         }
 
-        // 5. Bình máu
         if (B.loai !== "dau-tri" && B.loai !== "on" && B.tim < B.timMax) {
           var bMau = document.createElement("button");
           bMau.type = "button";
@@ -5309,7 +5243,6 @@
         document.getElementById("btn-cau-tiep").addEventListener("click", function () {
           AT.bam();
           if (B.loai === "boss" && B.bossHp <= 0) {
-            // Kiểm tra Boss 2 pha (Vùng 5)
             if (B.bossPha === 1 && B.ai.pha2) {
               B.bossPha = 2;
               B.bossHp = B.bossHpMax;
@@ -5467,9 +5400,6 @@
         document.getElementById("btn-ve-bd").addEventListener("click", function () { AT.bam(); manVung(vId); });
       }
 
-      /* ======================================================================
-         CÁC TAB PHỤ: CỬA HÀNG, 17 HUY HIỆU, HANG ÔN TẬP, HỒ SƠ
-         ====================================================================== */
       function manCuaHang() {
         tabHienTai = "cua-hang";
         veHud();
@@ -5603,7 +5533,7 @@
             var nl = document.getElementById("sua-lop").value.trim();
             if (nt) S.ten = nt;
             if (nl) S.lop = nl;
-            luu(); dongModal(); manHoSo(); toast("Đã cập nhật hồ sơ!");
+            luu(); guiKetQua(); dongModal(); manHoSo(); toast("Đã cập nhật hồ sơ!");
           });
         });
 
@@ -5629,14 +5559,12 @@
         });
       }
 
-      /* Phím tắt toàn cục cho câu hỏi */
       document.addEventListener("keydown", function (e) {
         if (!B || !currentCtrl) return;
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
         currentCtrl.phimTat(e.key);
       });
 
-      /* Khởi động */
       taiLuu();
       manMoDau();
 
